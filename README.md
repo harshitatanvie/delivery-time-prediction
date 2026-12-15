@@ -67,6 +67,6 @@ cd frontend && npm install && npm run dev
 
 | Team Member | GitHub Username | Contribution |
 |---|---|---|
-| DURGAPU HARSHITA TANVIE | harshitatanvie | ML model development and dataset generation |
-| Hasini| Srinilaya33 | FastAPI backend and PostgreSQL integration |
-| Hari sankar A  | hari18305 | React dashboard and frontend integration |
+| HARSHITA TANVIE D| harshitatanvie | ML model development and dataset generation |
+| HASINI | Srinilaya33 | FastAPI backend and PostgreSQL integration |
+| HARI SANKAR A  | hari18305 | React dashboard and frontend integration |
