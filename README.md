@@ -1,5 +1,7 @@
 # AI-Based Food Delivery Time Prediction System (Track B)
 
+> **Live Deployed URL (Render)**: _Add your Render URL here after Blueprint deploy (e.g., `https://delivery-time-prediction.onrender.com`)_
+
 An end-to-end, production-structured classical Machine Learning application that predicts food delivery duration in minutes using **Scikit-learn**, **FastAPI**, **PostgreSQL 17**, and **React + Tailwind CSS + Recharts**.
 
 > **Synthetic Data Disclosure**: All 500,000 history orders and 5,000 festival-shift orders are synthetically generated (`data/generate_data.py`, `seed=42`). See [DATA.md](DATA.md). Do not claim real-world operational accuracy from synthetic metrics.
@@ -60,3 +62,10 @@ cd frontend && npm install && npm run dev
 - [API Documentation](docs/API_DOCUMENTATION.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Setup Guide](docs/SETUP_GUIDE.md)
+
+## Team Contributions
+| Member (GitHub) | Ownership & Modules Built |
+|---|---|
+| `harshitatanvie` | Data generator (`data/generate_data.py`), ML pipeline (`backend/ml/`), PostgreSQL schema & 505k `EXPLAIN ANALYZE` benchmarks (`database/`), FastAPI backend (`backend/app/`), React dashboard (`frontend/`), Docker/Render CI & docs |
+| `<teammate-2-github>` | _Fill in teammate's commits/ownership (e.g., feature engineering review, error analysis, test expansion)_ |
+| `<teammate-3-github>` | _Fill in teammate's commits/ownership (e.g., SQL window queries, frontend charts, docs verification)_ |
