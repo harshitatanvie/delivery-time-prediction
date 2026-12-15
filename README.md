@@ -29,6 +29,7 @@ Models are trained on `42,000` rows, tuned strictly on `9,000` validation rows, 
   - Monthly Range Partition Pruning (`deliveries_p_2026_07_festival`): `3.939 ms` (7 unrelated partitions pruned)
 
 ## Quick Start (Fresh Clone)
+- **Cloud Deploy (Render Free Tier)**: Click **New + → Blueprint** in Render and connect this repository — [`render.yaml`](render.yaml) + [`Dockerfile`](Dockerfile) automatically deploy PostgreSQL, FastAPI, ML training, and the React dashboard on a single URL.
 ```bash
 cp .env.example .env
 python -m pip install -r requirements.txt

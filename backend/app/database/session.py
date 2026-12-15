@@ -7,7 +7,7 @@ from collections.abc import Generator
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, declarative_base, sessionmaker
 
-from backend.app.config import get_settings
+from backend.app.config import get_settings, normalize_database_url
 
 Base = declarative_base()
 
@@ -17,7 +17,8 @@ _SessionLocal = None
 
 def get_engine(database_url: str | None = None):
     global _engine, _SessionLocal
-    url = database_url or get_settings().database_url
+    raw_url = database_url or get_settings().normalized_database_url
+    url = normalize_database_url(raw_url)
     if _engine is None or str(_engine.url) != url:
         connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
         _engine = create_engine(url, pool_pre_ping=True, future=True, connect_args=connect_args)

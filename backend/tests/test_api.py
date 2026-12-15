@@ -2,6 +2,14 @@
 
 from __future__ import annotations
 
+from backend.app.config import normalize_database_url
+
+
+def test_postgres_url_normalization() -> None:
+    assert normalize_database_url("postgres://u:p@h:5432/db") == "postgresql+psycopg2://u:p@h:5432/db"
+    assert normalize_database_url("postgresql://u:p@h:5432/db") == "postgresql+psycopg2://u:p@h:5432/db"
+    assert normalize_database_url("sqlite:///./test.db") == "sqlite:///./test.db"
+
 
 def test_health_and_version_endpoints(api_client) -> None:
     health_resp = api_client.get("/health")

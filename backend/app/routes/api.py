@@ -37,7 +37,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 @lru_cache
 def _resolve_commit_sha() -> str:
-    env_sha = os.getenv("GIT_COMMIT_SHA")
+    env_sha = os.getenv("GIT_COMMIT_SHA") or os.getenv("RENDER_GIT_COMMIT")
     if env_sha:
         return env_sha[:12]
     try:

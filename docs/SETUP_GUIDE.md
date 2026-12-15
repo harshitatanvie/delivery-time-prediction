@@ -5,7 +5,12 @@
 - Node.js 20+ and npm (verified on Node v24.15.0)
 - PostgreSQL 15+ or Docker Compose (verified on PostgreSQL 17.12)
 
-## Option A: One-Command Docker Compose (Backend + PostgreSQL)
+## Option A: One-Click Cloud Deployment on Render (`render.yaml`)
+1. Push your repository to GitHub (already includes [`render.yaml`](../render.yaml) and multi-stage [`Dockerfile`](../Dockerfile)).
+2. In the Render Dashboard, choose **New + → Blueprint**, select `harshitatanvie/delivery-time-prediction`, and click **Apply**.
+3. Render automatically provisions a free PostgreSQL database (`delivery-prediction-db`), builds the React + FastAPI Docker image (generating splits + training `best_model.joblib` at build time), auto-seeds initial dashboard rows on startup, and exposes both the React UI (`/`) and Swagger API (`/docs`) on one HTTPS URL.
+
+## Option B: One-Command Docker Compose (Backend + PostgreSQL)
 ```bash
 cp .env.example .env
 docker compose up --build -d
