@@ -1,0 +1,20 @@
+{
+  "is_synthetic": true,
+  "random_seed": 42,
+  "total_records": 25000,
+  "train_records": 17500,
+  "val_records": 3750,
+  "test_records": 3750,
+  "train_time_range": [
+    "2026-01-01T07:08:45",
+    "2026-05-06T20:47:08"
+  ],
+  "val_time_range": [
+    "2026-05-06T20:53:11",
+    "2026-06-02T22:09:46"
+  ],
+  "test_time_range": [
+    "2026-06-02T22:19:32",
+    "2026-06-30T05:58:04"
+  ]
+}
