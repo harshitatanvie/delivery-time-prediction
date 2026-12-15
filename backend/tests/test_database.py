@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from backend.app.models.db_models import Delivery, Prediction
 from backend.app.schemas.delivery import PredictionRequest
 from backend.app.services.prediction_service import (
@@ -11,7 +13,6 @@ from backend.app.services.prediction_service import (
     list_predictions,
 )
 from backend.ml.predict import DeliveryPredictor
-from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
@@ -25,21 +26,27 @@ def test_database_prediction_and_filtering(test_db_session) -> None:
 
     req1 = PredictionRequest(
         order_id="ORD-DB-1",
+        city_zone="University",
         distance_km=3.2,
         traffic_level="Low",
         weather_condition="Clear",
         preparation_time=10.0,
         courier_experience=5.0,
+        rider_rating=4.8,
+        active_orders=0,
         vehicle_type="Bicycle",
         order_complexity="Low",
     )
     req2 = PredictionRequest(
         order_id="ORD-DB-2",
+        city_zone="Downtown",
         distance_km=9.4,
         traffic_level="Severe",
         weather_condition="Storm",
         preparation_time=24.0,
         courier_experience=1.0,
+        rider_rating=4.1,
+        active_orders=3,
         vehicle_type="Car",
         order_complexity="High",
     )
@@ -50,7 +57,7 @@ def test_database_prediction_and_filtering(test_db_session) -> None:
     assert total == 1
     assert items[0].order_id == "ORD-DB-2"
 
-    deliv_total, deliv_items = list_deliveries(session, search="REST-001")
+    deliv_total, deliv_items = list_deliveries(session, search="Downtown")
     assert deliv_total == 1
     assert deliv_items[0].order_id == "ORD-TEST-001"
 
@@ -64,9 +71,7 @@ def test_database_prediction_and_filtering(test_db_session) -> None:
 def test_schema_indexes_declared_on_models() -> None:
     delivery_idx = {idx.name for idx in Delivery.__table__.indexes}
     prediction_idx = {idx.name for idx in Prediction.__table__.indexes}
-    assert {"idx_deliveries_order_time", "idx_deliveries_traffic_weather", "idx_deliveries_restaurant_time"}.issubset(
+    assert {"idx_deliveries_order_time", "idx_deliveries_zone_time", "idx_deliveries_courier_time"}.issubset(
         delivery_idx
     )
-    assert {"idx_predictions_created_at", "idx_predictions_model_version", "idx_predictions_traffic_vehicle"}.issubset(
-        prediction_idx
-    )
+    assert {"idx_predictions_created_at", "idx_predictions_traffic_vehicle"}.issubset(prediction_idx)

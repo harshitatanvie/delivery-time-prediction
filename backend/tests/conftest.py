@@ -26,11 +26,11 @@ def test_db_session(tmp_path: Path):
     session = SessionLocal()
     try:
         mv = ModelVersion(
-            version="v1.0.0",
+            version="v1.1.0",
             model_name="Gradient Boosting Regressor",
-            mae=2.12,
-            rmse=2.78,
-            r2=0.96,
+            mae=2.1366,
+            rmse=2.8812,
+            r2=0.9699,
             is_active=True,
             is_synthetic=True,
         )
@@ -41,14 +41,18 @@ def test_db_session(tmp_path: Path):
                 restaurant_id="REST-001",
                 courier_id="COUR-001",
                 order_time=datetime(2026, 4, 1, 12, 30, 0),
+                city_zone="Downtown",
                 distance_km=4.5,
                 traffic_level="High",
                 weather_condition="Clear",
                 preparation_time=15.0,
                 courier_experience=3.5,
+                rider_rating=4.7,
+                active_orders=2,
                 vehicle_type="Scooter",
                 order_complexity="Medium",
-                delivery_duration=31.4,
+                is_festival_peak=False,
+                delivery_duration=35.4,
                 split_tag="test",
             )
         )
