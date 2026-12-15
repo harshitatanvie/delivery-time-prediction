@@ -47,6 +47,7 @@ def generate_synthetic_deliveries(
     festival_shift: bool = False,
     start_date: str = "2026-01-01",
     span_days: int = 180,
+    order_id_offset: int = 0,
 ) -> pd.DataFrame:
     """Vectorized, reproducible synthetic delivery data generator."""
     if n_records < 100:
@@ -80,7 +81,7 @@ def generate_synthetic_deliveries(
     is_rush_hour = (((hours_sorted >= 12) & (hours_sorted <= 14)) | ((hours_sorted >= 18) & (hours_sorted <= 21))).astype(int)
 
     prefix = "FEST" if festival_shift else "ORD"
-    order_ids = [f"{prefix}-{i + 1:06d}" for i in range(n_records)]
+    order_ids = [f"{prefix}-{order_id_offset + i + 1:06d}" for i in range(n_records)]
 
     rest_nums = rng.integers(1, 121, size=n_records)
     cour_nums = rng.integers(1, 501, size=n_records)
