@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# Local runtime / DB data / logs
+pg_local/
+*.log
+*.sqlite
+*.db
+
+# Generated artifacts (keep trained model metadata or allow regeneration)
+models/*.joblib
+data/raw/*.csv
+data/processed/*.csv
+!data/README.md
+!data/generate_data.py
