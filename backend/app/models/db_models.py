@@ -35,9 +35,8 @@ class Delivery(Base):
     __tablename__ = "deliveries"
     __table_args__ = (
         Index("idx_deliveries_order_time", "order_time"),
-        Index("idx_deliveries_traffic_weather", "traffic_level", "weather_condition"),
-        Index("idx_deliveries_restaurant_time", "restaurant_id", "order_time"),
-        Index("idx_deliveries_split_tag", "split_tag"),
+        Index("idx_deliveries_zone_time", "city_zone", "order_time"),
+        Index("idx_deliveries_courier_time", "courier_id", "order_time"),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
@@ -45,15 +44,19 @@ class Delivery(Base):
     restaurant_id: Mapped[str] = mapped_column(String(32), nullable=False)
     courier_id: Mapped[str] = mapped_column(String(32), nullable=False)
     order_time: Mapped[datetime] = mapped_column(DateTime, nullable=False)
+    city_zone: Mapped[str] = mapped_column(String(32), default="Midtown", nullable=False)
     distance_km: Mapped[float] = mapped_column(Float, nullable=False)
     traffic_level: Mapped[str | None] = mapped_column(String(20), nullable=True)
     weather_condition: Mapped[str | None] = mapped_column(String(20), nullable=True)
     preparation_time: Mapped[float] = mapped_column(Float, nullable=False)
     courier_experience: Mapped[float | None] = mapped_column(Float, nullable=True)
+    rider_rating: Mapped[float | None] = mapped_column(Float, nullable=True)
+    active_orders: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     vehicle_type: Mapped[str] = mapped_column(String(20), nullable=False)
     order_complexity: Mapped[str] = mapped_column(String(20), nullable=False)
+    is_festival_peak: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     delivery_duration: Mapped[float | None] = mapped_column(Float, nullable=True)
-    split_tag: Mapped[str] = mapped_column(String(16), default="live", nullable=False)
+    split_tag: Mapped[str] = mapped_column(String(24), default="live", nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utc_now, nullable=False)
 
     predictions: Mapped[list["Prediction"]] = relationship(back_populates="delivery")
@@ -63,20 +66,21 @@ class Prediction(Base):
     __tablename__ = "predictions"
     __table_args__ = (
         Index("idx_predictions_created_at", "created_at"),
-        Index("idx_predictions_model_version", "model_version_id"),
         Index("idx_predictions_traffic_vehicle", "traffic_level", "vehicle_type"),
-        Index("idx_predictions_delivery_id", "delivery_id"),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     delivery_id: Mapped[int | None] = mapped_column(ForeignKey("deliveries.id", ondelete="SET NULL"), nullable=True)
     model_version_id: Mapped[int] = mapped_column(ForeignKey("model_versions.id", ondelete="RESTRICT"), nullable=False)
     order_id: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    city_zone: Mapped[str] = mapped_column(String(32), default="Midtown", nullable=False)
     distance_km: Mapped[float] = mapped_column(Float, nullable=False)
     traffic_level: Mapped[str] = mapped_column(String(20), nullable=False)
     weather_condition: Mapped[str] = mapped_column(String(20), nullable=False)
     preparation_time: Mapped[float] = mapped_column(Float, nullable=False)
     courier_experience: Mapped[float] = mapped_column(Float, nullable=False)
+    rider_rating: Mapped[float] = mapped_column(Float, default=4.5, nullable=False)
+    active_orders: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
     vehicle_type: Mapped[str] = mapped_column(String(20), nullable=False)
     order_complexity: Mapped[str] = mapped_column(String(20), nullable=False)
     predicted_duration: Mapped[float] = mapped_column(Float, nullable=False)

@@ -7,24 +7,30 @@ const PRESETS = [
     label: "Lunch Rush Scooter",
     values: {
       order_id: "DEMO-LUNCH-01",
+      city_zone: "Downtown",
       distance_km: 4.5,
       traffic_level: "High",
       weather_condition: "Clear",
       preparation_time: 18,
       courier_experience: 4.0,
+      rider_rating: 4.7,
+      active_orders: 2,
       vehicle_type: "Scooter",
       order_complexity: "Medium",
     },
   },
   {
-    label: "Stormy Car Long Haul",
+    label: "Festival Storm Car",
     values: {
-      order_id: "DEMO-STORM-02",
+      order_id: "DEMO-FEST-02",
+      city_zone: "Downtown",
       distance_km: 12.8,
       traffic_level: "Severe",
       weather_condition: "Storm",
-      preparation_time: 26,
+      preparation_time: 30,
       courier_experience: 2.0,
+      rider_rating: 4.1,
+      active_orders: 4,
       vehicle_type: "Car",
       order_complexity: "High",
     },
@@ -33,11 +39,14 @@ const PRESETS = [
     label: "Clear Short Bicycle",
     values: {
       order_id: "DEMO-BIKE-03",
+      city_zone: "University",
       distance_km: 1.9,
       traffic_level: "Low",
       weather_condition: "Clear",
       preparation_time: 9,
       courier_experience: 6.5,
+      rider_rating: 4.9,
+      active_orders: 0,
       vehicle_type: "Bicycle",
       order_complexity: "Low",
     },
@@ -47,11 +56,14 @@ const PRESETS = [
 export default function PredictTab({ onPredicted }) {
   const [form, setForm] = useState({
     order_id: "",
+    city_zone: "Midtown",
     distance_km: "5.2",
     traffic_level: "Medium",
     weather_condition: "Clear",
     preparation_time: "15",
     courier_experience: "3.5",
+    rider_rating: "4.6",
+    active_orders: "1",
     vehicle_type: "Scooter",
     order_complexity: "Medium",
   });
@@ -67,11 +79,14 @@ export default function PredictTab({ onPredicted }) {
   const applyPreset = (preset) => {
     setForm({
       order_id: preset.values.order_id,
+      city_zone: preset.values.city_zone,
       distance_km: String(preset.values.distance_km),
       traffic_level: preset.values.traffic_level,
       weather_condition: preset.values.weather_condition,
       preparation_time: String(preset.values.preparation_time),
       courier_experience: String(preset.values.courier_experience),
+      rider_rating: String(preset.values.rider_rating),
+      active_orders: String(preset.values.active_orders),
       vehicle_type: preset.values.vehicle_type,
       order_complexity: preset.values.order_complexity,
     });
@@ -85,11 +100,14 @@ export default function PredictTab({ onPredicted }) {
     try {
       const payload = {
         order_id: form.order_id.trim() || null,
+        city_zone: form.city_zone,
         distance_km: parseFloat(form.distance_km),
         traffic_level: form.traffic_level,
         weather_condition: form.weather_condition,
         preparation_time: parseFloat(form.preparation_time),
         courier_experience: parseFloat(form.courier_experience),
+        rider_rating: parseFloat(form.rider_rating),
+        active_orders: parseInt(form.active_orders, 10),
         vehicle_type: form.vehicle_type,
         order_complexity: form.order_complexity,
       };
@@ -115,7 +133,7 @@ export default function PredictTab({ onPredicted }) {
           <div>
             <h2 className="text-lg font-semibold text-white">Estimate Delivery Duration</h2>
             <p className="text-xs text-slate-400">
-              Enter pre-dispatch order parameters to compute an ML-based ETA and persist to PostgreSQL.
+              Enter pre-dispatch order, zone, and rider parameters to compute an ETA and persist to PostgreSQL.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -134,7 +152,7 @@ export default function PredictTab({ onPredicted }) {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1.5">Order ID (optional)</label>
               <input
@@ -145,6 +163,22 @@ export default function PredictTab({ onPredicted }) {
                 placeholder="e.g. ORD-DEMO-101"
                 className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
               />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">City Zone</label>
+              <select
+                name="city_zone"
+                value={form.city_zone}
+                onChange={handleChange}
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none"
+              >
+                <option value="Downtown">Downtown</option>
+                <option value="Midtown">Midtown</option>
+                <option value="Suburbs">Suburbs</option>
+                <option value="TechPark">TechPark</option>
+                <option value="University">University</option>
+              </select>
             </div>
 
             <div>
@@ -209,7 +243,7 @@ export default function PredictTab({ onPredicted }) {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1.5">Courier Experience (years)</label>
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">Rider Experience (yrs)</label>
               <input
                 type="number"
                 step="0.1"
@@ -218,6 +252,36 @@ export default function PredictTab({ onPredicted }) {
                 required
                 name="courier_experience"
                 value={form.courier_experience}
+                onChange={handleChange}
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">Rider Rating (1–5)</label>
+              <input
+                type="number"
+                step="0.1"
+                min="1"
+                max="5"
+                required
+                name="rider_rating"
+                value={form.rider_rating}
+                onChange={handleChange}
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">Rider Active Orders</label>
+              <input
+                type="number"
+                step="1"
+                min="0"
+                max="10"
+                required
+                name="active_orders"
+                value={form.active_orders}
                 onChange={handleChange}
                 className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none"
               />

@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import os
+import subprocess
 from datetime import datetime, timezone
+from functools import lru_cache
+from pathlib import Path
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sqlalchemy import text
@@ -28,6 +32,24 @@ from backend.app.services.prediction_service import (
 from backend.ml.predict import DeliveryPredictor
 
 router = APIRouter()
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+
+
+@lru_cache
+def _resolve_commit_sha() -> str:
+    env_sha = os.getenv("GIT_COMMIT_SHA")
+    if env_sha:
+        return env_sha[:12]
+    try:
+        out = subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=PROJECT_ROOT,
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip()
+        return out or "unknown"
+    except Exception:
+        return "unknown"
 
 
 def get_predictor(request: Request) -> DeliveryPredictor:
@@ -68,6 +90,7 @@ def get_version(
     return VersionResponse(
         app_name=settings.app_name,
         app_version=settings.app_version,
+        commit_sha=_resolve_commit_sha(),
         model_version=predictor.model_version if predictor else "unloaded",
         best_model=predictor.best_model_name if predictor else "unloaded",
         is_synthetic_data=bool(predictor.metadata.get("is_synthetic_data", True)) if predictor else True,
@@ -125,7 +148,10 @@ def get_metrics(
     analytics = compute_analytics_summary(db)
     return MetricsResponse(
         model_version=predictor.model_version,
+        naive_baseline=meta.get("naive_baseline", {}),
         best_model=meta.get("best_model", {}),
+        festival_shift_evaluation=meta.get("festival_shift_evaluation", {}),
+        error_analysis=meta.get("error_analysis", {}),
         model_comparison=meta.get("model_comparison", []),
         feature_importances=meta.get("feature_importances", []),
         actual_vs_predicted_sample=meta.get("actual_vs_predicted_sample", []),
@@ -143,6 +169,7 @@ def get_deliveries(
     traffic_level: str | None = Query(default=None),
     weather_condition: str | None = Query(default=None),
     vehicle_type: str | None = Query(default=None),
+    city_zone: str | None = Query(default=None),
     split_tag: str | None = Query(default=None),
     search: str | None = Query(default=None),
     db: Session = Depends(get_db),
@@ -154,6 +181,7 @@ def get_deliveries(
         traffic_level=traffic_level,
         weather_condition=weather_condition,
         vehicle_type=vehicle_type,
+        city_zone=city_zone,
         split_tag=split_tag,
         search=search,
     )

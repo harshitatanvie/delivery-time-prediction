@@ -37,8 +37,9 @@ function StatCard({ title, value, subtitle, icon: Icon, accent = "indigo" }) {
 export default function OverviewTab({ metrics, health, version, onNavigate }) {
   const stats = metrics?.database_stats || {};
   const best = metrics?.best_model || {};
+  const naive = metrics?.naive_baseline?.test_metrics || {};
+  const fest = metrics?.festival_shift_evaluation?.best_model_metrics || {};
   const testMetrics = best?.test_metrics || {};
-  const valMetrics = best?.val_metrics || {};
   const importances = (metrics?.feature_importances || []).slice(0, 8);
 
   return (
@@ -47,7 +48,7 @@ export default function OverviewTab({ metrics, health, version, onNavigate }) {
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-amber-400 shrink-0" />
           <span>
-            <strong>Synthetic Dataset Notice:</strong> All training records and baseline evaluations are generated via{" "}
+            <strong>Synthetic Dataset Notice:</strong> 500,000+ history & evaluation records are generated via{" "}
             <code className="rounded bg-slate-900/70 px-1.5 py-0.5 text-amber-300">data/generate_data.py</code> (seed=42) and do not represent real customer orders.
           </span>
         </div>
@@ -75,20 +76,16 @@ export default function OverviewTab({ metrics, health, version, onNavigate }) {
           accent="indigo"
         />
         <StatCard
-          title="Test Model MAE"
+          title="Sealed Test MAE"
           value={testMetrics.mae != null ? `${testMetrics.mae} min` : "—"}
-          subtitle={`Val MAE: ${valMetrics.mae ?? "—"} min | R²: ${testMetrics.r2 ?? "—"}`}
+          subtitle={`vs Naive Baseline: ${naive.mae ?? "—"} min | R²: ${testMetrics.r2 ?? "—"}`}
           icon={Award}
           accent="emerald"
         />
         <StatCard
-          title="Prediction Range"
-          value={
-            stats.min_predicted_duration != null && stats.max_predicted_duration != null
-              ? `${stats.min_predicted_duration}–${stats.max_predicted_duration}m`
-              : "—"
-          }
-          subtitle={`Best: ${best.model_name || version?.best_model || "—"}`}
+          title="Festival Shift MAE"
+          value={fest.mae != null ? `${fest.mae} min` : "—"}
+          subtitle={`Normal MAE: ${testMetrics.mae ?? "—"} min | R²: ${fest.r2 ?? "—"}`}
           icon={Activity}
           accent="amber"
         />
@@ -104,7 +101,7 @@ export default function OverviewTab({ metrics, health, version, onNavigate }) {
               </p>
             </div>
             <span className="rounded-full bg-slate-800 px-3 py-1 text-xs font-medium text-slate-300">
-              {version?.model_version || "v1.0.0"}
+              {version?.model_version || "v1.1.0"}
             </span>
           </div>
           <div className="h-72">
@@ -115,7 +112,7 @@ export default function OverviewTab({ metrics, health, version, onNavigate }) {
                 <YAxis
                   dataKey="feature"
                   type="category"
-                  width={135}
+                  width={150}
                   stroke="#94a3b8"
                   tick={{ fontSize: 11 }}
                 />
@@ -147,8 +144,8 @@ export default function OverviewTab({ metrics, health, version, onNavigate }) {
                 <dd className="font-medium text-emerald-400">{health?.database || "—"}</dd>
               </div>
               <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                <dt className="text-slate-400">ML Pipeline</dt>
-                <dd className="font-medium text-slate-200">{health?.model_loaded ? "Loaded" : "Not Loaded"}</dd>
+                <dt className="text-slate-400">Commit SHA</dt>
+                <dd className="font-mono text-xs text-slate-200">{version?.commit_sha || "—"}</dd>
               </div>
               <div className="flex items-center justify-between border-b border-slate-800 pb-2">
                 <dt className="text-slate-400">Selected Model</dt>
@@ -166,7 +163,7 @@ export default function OverviewTab({ metrics, health, version, onNavigate }) {
           </div>
 
           <div className="mt-6 rounded-xl bg-slate-950/70 p-3 text-xs text-slate-400 border border-slate-800">
-            Zero data leakage: chronological 70/15/15 split; test set held out during training and tuning.
+            Zero data leakage: chronological 70/15/15 split; sealed test & festival shift held out from tuning.
           </div>
         </div>
       </div>

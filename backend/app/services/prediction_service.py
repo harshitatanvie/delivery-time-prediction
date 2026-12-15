@@ -63,11 +63,14 @@ def create_prediction(
         delivery_id=delivery_id,
         model_version_id=model_row.id,
         order_id=payload.order_id,
+        city_zone=payload.city_zone,
         distance_km=payload.distance_km,
         traffic_level=payload.traffic_level,
         weather_condition=payload.weather_condition,
         preparation_time=payload.preparation_time,
         courier_experience=payload.courier_experience,
+        rider_rating=payload.rider_rating,
+        active_orders=payload.active_orders,
         vehicle_type=payload.vehicle_type,
         order_complexity=payload.order_complexity,
         predicted_duration=predicted_minutes,
@@ -104,6 +107,7 @@ def list_predictions(
         filters.append(
             or_(
                 Prediction.order_id.ilike(term),
+                Prediction.city_zone.ilike(term),
                 Prediction.traffic_level.ilike(term),
                 Prediction.weather_condition.ilike(term),
                 Prediction.vehicle_type.ilike(term),
@@ -131,6 +135,7 @@ def list_deliveries(
     traffic_level: str | None = None,
     weather_condition: str | None = None,
     vehicle_type: str | None = None,
+    city_zone: str | None = None,
     split_tag: str | None = None,
     search: str | None = None,
 ) -> tuple[int, list[Delivery]]:
@@ -142,6 +147,8 @@ def list_deliveries(
         filters.append(Delivery.weather_condition == weather_condition)
     if vehicle_type:
         filters.append(Delivery.vehicle_type == vehicle_type)
+    if city_zone:
+        filters.append(Delivery.city_zone == city_zone)
     if split_tag:
         filters.append(Delivery.split_tag == split_tag)
     if search:
@@ -151,6 +158,7 @@ def list_deliveries(
                 Delivery.order_id.ilike(term),
                 Delivery.restaurant_id.ilike(term),
                 Delivery.courier_id.ilike(term),
+                Delivery.city_zone.ilike(term),
             )
         )
 
@@ -176,7 +184,6 @@ def compute_analytics_summary(db: Session) -> dict[str, Any]:
     min_predicted = db.scalar(select(func.min(Prediction.predicted_duration)))
     max_predicted = db.scalar(select(func.max(Prediction.predicted_duration)))
 
-    # Traffic impact grouped directly in SQL
     traffic_rows = db.execute(
         select(
             Delivery.traffic_level,
@@ -202,7 +209,6 @@ def compute_analytics_summary(db: Session) -> dict[str, Any]:
         key=lambda item: order_map.get(item["traffic_level"], 99),
     )
 
-    # Duration distribution buckets computed in SQL
     bucket_expr = case(
         (Delivery.delivery_duration < 20, "0-20 min"),
         (Delivery.delivery_duration < 30, "20-30 min"),
