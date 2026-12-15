@@ -1,0 +1,992 @@
+{
+  "model_version": "v1.0.0",
+  "trained_at": "2026-12-14T16:22:13.390930+00:00",
+  "is_synthetic_data": true,
+  "random_seed": 42,
+  "dataset_splits": {
+    "train_rows": 17500,
+    "val_rows": 3750,
+    "test_rows": 3750
+  },
+  "selection_criterion": "lowest_validation_mae",
+  "best_model": {
+    "model_name": "Gradient Boosting Regressor",
+    "family": "GradientBoostingRegressor",
+    "hyperparameters": {
+      "n_estimators": 250,
+      "learning_rate": 0.05,
+      "max_depth": 5,
+      "subsample": 0.85,
+      "random_state": 42
+    },
+    "val_metrics": {
+      "mae": 2.0761,
+      "rmse": 2.7678,
+      "r2": 0.9617
+    },
+    "test_metrics": {
+      "mae": 2.1213,
+      "rmse": 2.7824,
+      "r2": 0.9602
+    }
+  },
+  "model_comparison": [
+    {
+      "model_name": "Linear Regression",
+      "family": "LinearRegression",
+      "hyperparameters": {},
+      "train_time_sec": 0.195,
+      "train_metrics": {
+        "mae": 2.9644,
+        "rmse": 4.1152,
+        "r2": 0.9135
+      },
+      "val_metrics": {
+        "mae": 2.9877,
+        "rmse": 4.1316,
+        "r2": 0.9147
+      }
+    },
+    {
+      "model_name": "Random Forest Regressor",
+      "family": "RandomForestRegressor",
+      "hyperparameters": {
+        "n_estimators": 180,
+        "max_depth": 18,
+        "min_samples_leaf": 3,
+        "random_state": 42,
+        "n_jobs": -1
+      },
+      "train_time_sec": 5.868,
+      "train_metrics": {
+        "mae": 1.3557,
+        "rmse": 1.9297,
+        "r2": 0.981
+      },
+      "val_metrics": {
+        "mae": 2.3735,
+        "rmse": 3.3542,
+        "r2": 0.9438
+      }
+    },
+    {
+      "model_name": "Gradient Boosting Regressor",
+      "family": "GradientBoostingRegressor",
+      "hyperparameters": {
+        "n_estimators": 250,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "subsample": 0.85,
+        "random_state": 42
+      },
+      "train_time_sec": 18.903,
+      "train_metrics": {
+        "mae": 1.873,
+        "rmse": 2.396,
+        "r2": 0.9707
+      },
+      "val_metrics": {
+        "mae": 2.0761,
+        "rmse": 2.7678,
+        "r2": 0.9617
+      },
+      "test_metrics": {
+        "mae": 2.1213,
+        "rmse": 2.7824,
+        "r2": 0.9602
+      }
+    }
+  ],
+  "feature_importances": [
+    {
+      "feature": "distance_x_prep",
+      "importance": 0.6267
+    },
+    {
+      "feature": "est_base_travel_min",
+      "importance": 0.1427
+    },
+    {
+      "feature": "traffic_level_Severe",
+      "importance": 0.0423
+    },
+    {
+      "feature": "preparation_time",
+      "importance": 0.034
+    },
+    {
+      "feature": "traffic_level_Low",
+      "importance": 0.0295
+    },
+    {
+      "feature": "vehicle_type_Motorcycle",
+      "importance": 0.0253
+    },
+    {
+      "feature": "order_complexity_High",
+      "importance": 0.0163
+    },
+    {
+      "feature": "weather_condition_Storm",
+      "importance": 0.0142
+    },
+    {
+      "feature": "traffic_level_High",
+      "importance": 0.0127
+    },
+    {
+      "feature": "traffic_level_Medium",
+      "importance": 0.0096
+    },
+    {
+      "feature": "vehicle_type_Bicycle",
+      "importance": 0.0087
+    },
+    {
+      "feature": "distance_km",
+      "importance": 0.0066
+    }
+  ],
+  "actual_vs_predicted_sample": [
+    {
+      "order_id": "ORD-021251",
+      "actual": 45.65,
+      "predicted": 42.67,
+      "traffic_level": "Medium",
+      "distance_km": 10.27
+    },
+    {
+      "order_id": "ORD-021282",
+      "actual": 38.14,
+      "predicted": 38.37,
+      "traffic_level": "Severe",
+      "distance_km": 7.28
+    },
+    {
+      "order_id": "ORD-021314",
+      "actual": 17.97,
+      "predicted": 17.87,
+      "traffic_level": "Low",
+      "distance_km": 3.01
+    },
+    {
+      "order_id": "ORD-021345",
+      "actual": 23.51,
+      "predicted": 26.96,
+      "traffic_level": "Low",
+      "distance_km": 4.86
+    },
+    {
+      "order_id": "ORD-021377",
+      "actual": 37.85,
+      "predicted": 42.79,
+      "traffic_level": "High",
+      "distance_km": 8.34
+    },
+    {
+      "order_id": "ORD-021408",
+      "actual": 19.02,
+      "predicted": 22.37,
+      "traffic_level": "Medium",
+      "distance_km": 2.27
+    },
+    {
+      "order_id": "ORD-021440",
+      "actual": 21.66,
+      "predicted": 23.82,
+      "traffic_level": "Medium",
+      "distance_km": 4.62
+    },
+    {
+      "order_id": "ORD-021471",
+      "actual": 19.72,
+      "predicted": 17.67,
+      "traffic_level": "Low",
+      "distance_km": 1.19
+    },
+    {
+      "order_id": "ORD-021503",
+      "actual": 29.58,
+      "predicted": 31.23,
+      "traffic_level": "High",
+      "distance_km": 2.29
+    },
+    {
+      "order_id": "ORD-021534",
+      "actual": 39.68,
+      "predicted": 43.15,
+      "traffic_level": "Severe",
+      "distance_km": 3.44
+    },
+    {
+      "order_id": "ORD-021566",
+      "actual": 37.09,
+      "predicted": 38.39,
+      "traffic_level": "Low",
+      "distance_km": 4.72
+    },
+    {
+      "order_id": "ORD-021597",
+      "actual": 35.25,
+      "predicted": 32.22,
+      "traffic_level": "Low",
+      "distance_km": 5.67
+    },
+    {
+      "order_id": "ORD-021629",
+      "actual": 27.33,
+      "predicted": 29.2,
+      "traffic_level": "Medium",
+      "distance_km": 4.23
+    },
+    {
+      "order_id": "ORD-021660",
+      "actual": 40.16,
+      "predicted": 42.69,
+      "traffic_level": "High",
+      "distance_km": 3.53
+    },
+    {
+      "order_id": "ORD-021692",
+      "actual": 36.54,
+      "predicted": 36.03,
+      "traffic_level": "Medium",
+      "distance_km": 3.82
+    },
+    {
+      "order_id": "ORD-021723",
+      "actual": 20.82,
+      "predicted": 20.38,
+      "traffic_level": "Low",
+      "distance_km": 2.42
+    },
+    {
+      "order_id": "ORD-021755",
+      "actual": 38.0,
+      "predicted": 35.95,
+      "traffic_level": "Medium",
+      "distance_km": 2.0
+    },
+    {
+      "order_id": "ORD-021786",
+      "actual": 51.92,
+      "predicted": 51.59,
+      "traffic_level": "Severe",
+      "distance_km": 7.66
+    },
+    {
+      "order_id": "ORD-021818",
+      "actual": 28.96,
+      "predicted": 28.05,
+      "traffic_level": "Low",
+      "distance_km": 6.2
+    },
+    {
+      "order_id": "ORD-021849",
+      "actual": 20.58,
+      "predicted": 20.91,
+      "traffic_level": "Low",
+      "distance_km": 3.49
+    },
+    {
+      "order_id": "ORD-021881",
+      "actual": 29.29,
+      "predicted": 34.14,
+      "traffic_level": "Low",
+      "distance_km": 8.18
+    },
+    {
+      "order_id": "ORD-021912",
+      "actual": 19.26,
+      "predicted": 21.45,
+      "traffic_level": "High",
+      "distance_km": 1.25
+    },
+    {
+      "order_id": "ORD-021944",
+      "actual": 24.02,
+      "predicted": 29.78,
+      "traffic_level": "Low",
+      "distance_km": 7.62
+    },
+    {
+      "order_id": "ORD-021975",
+      "actual": 33.67,
+      "predicted": 33.44,
+      "traffic_level": "High",
+      "distance_km": 4.32
+    },
+    {
+      "order_id": "ORD-022007",
+      "actual": 25.98,
+      "predicted": 25.16,
+      "traffic_level": "Medium",
+      "distance_km": 5.06
+    },
+    {
+      "order_id": "ORD-022038",
+      "actual": 44.77,
+      "predicted": 46.07,
+      "traffic_level": "Medium",
+      "distance_km": 4.99
+    },
+    {
+      "order_id": "ORD-022070",
+      "actual": 75.81,
+      "predicted": 71.73,
+      "traffic_level": "Medium",
+      "distance_km": 14.32
+    },
+    {
+      "order_id": "ORD-022101",
+      "actual": 26.97,
+      "predicted": 24.11,
+      "traffic_level": "Low",
+      "distance_km": 4.06
+    },
+    {
+      "order_id": "ORD-022133",
+      "actual": 33.9,
+      "predicted": 33.25,
+      "traffic_level": "High",
+      "distance_km": 4.9
+    },
+    {
+      "order_id": "ORD-022164",
+      "actual": 29.28,
+      "predicted": 33.01,
+      "traffic_level": "Severe",
+      "distance_km": 3.52
+    },
+    {
+      "order_id": "ORD-022196",
+      "actual": 13.73,
+      "predicted": 19.34,
+      "traffic_level": "High",
+      "distance_km": 1.9
+    },
+    {
+      "order_id": "ORD-022227",
+      "actual": 26.51,
+      "predicted": 25.76,
+      "traffic_level": "Medium",
+      "distance_km": 4.83
+    },
+    {
+      "order_id": "ORD-022259",
+      "actual": 35.22,
+      "predicted": 30.45,
+      "traffic_level": "Low",
+      "distance_km": 9.4
+    },
+    {
+      "order_id": "ORD-022290",
+      "actual": 21.49,
+      "predicted": 25.06,
+      "traffic_level": "Medium",
+      "distance_km": 3.18
+    },
+    {
+      "order_id": "ORD-022322",
+      "actual": 26.57,
+      "predicted": 28.05,
+      "traffic_level": "Medium",
+      "distance_km": 2.96
+    },
+    {
+      "order_id": "ORD-022353",
+      "actual": 26.19,
+      "predicted": 23.96,
+      "traffic_level": "Low",
+      "distance_km": 2.2
+    },
+    {
+      "order_id": "ORD-022385",
+      "actual": 25.03,
+      "predicted": 23.54,
+      "traffic_level": "Low",
+      "distance_km": 2.37
+    },
+    {
+      "order_id": "ORD-022416",
+      "actual": 47.86,
+      "predicted": 48.44,
+      "traffic_level": "High",
+      "distance_km": 9.17
+    },
+    {
+      "order_id": "ORD-022448",
+      "actual": 49.91,
+      "predicted": 46.78,
+      "traffic_level": "High",
+      "distance_km": 2.53
+    },
+    {
+      "order_id": "ORD-022479",
+      "actual": 31.94,
+      "predicted": 34.18,
+      "traffic_level": "Low",
+      "distance_km": 3.32
+    },
+    {
+      "order_id": "ORD-022511",
+      "actual": 49.26,
+      "predicted": 48.77,
+      "traffic_level": "Medium",
+      "distance_km": 5.5
+    },
+    {
+      "order_id": "ORD-022542",
+      "actual": 45.59,
+      "predicted": 46.81,
+      "traffic_level": "Medium",
+      "distance_km": 14.87
+    },
+    {
+      "order_id": "ORD-022574",
+      "actual": 15.73,
+      "predicted": 17.85,
+      "traffic_level": "High",
+      "distance_km": 1.21
+    },
+    {
+      "order_id": "ORD-022605",
+      "actual": 32.54,
+      "predicted": 32.63,
+      "traffic_level": "Low",
+      "distance_km": 6.62
+    },
+    {
+      "order_id": "ORD-022637",
+      "actual": 29.06,
+      "predicted": 33.1,
+      "traffic_level": "Low",
+      "distance_km": 4.34
+    },
+    {
+      "order_id": "ORD-022668",
+      "actual": 31.42,
+      "predicted": 31.4,
+      "traffic_level": "Medium",
+      "distance_km": 2.25
+    },
+    {
+      "order_id": "ORD-022700",
+      "actual": 43.32,
+      "predicted": 46.63,
+      "traffic_level": "High",
+      "distance_km": 5.47
+    },
+    {
+      "order_id": "ORD-022731",
+      "actual": 21.73,
+      "predicted": 22.61,
+      "traffic_level": "High",
+      "distance_km": 1.98
+    },
+    {
+      "order_id": "ORD-022763",
+      "actual": 27.06,
+      "predicted": 24.42,
+      "traffic_level": "Low",
+      "distance_km": 2.72
+    },
+    {
+      "order_id": "ORD-022794",
+      "actual": 35.41,
+      "predicted": 39.15,
+      "traffic_level": "Low",
+      "distance_km": 5.06
+    },
+    {
+      "order_id": "ORD-022826",
+      "actual": 17.17,
+      "predicted": 15.88,
+      "traffic_level": "High",
+      "distance_km": 0.5
+    },
+    {
+      "order_id": "ORD-022857",
+      "actual": 19.23,
+      "predicted": 17.4,
+      "traffic_level": "Low",
+      "distance_km": 1.01
+    },
+    {
+      "order_id": "ORD-022889",
+      "actual": 39.62,
+      "predicted": 40.02,
+      "traffic_level": "Low",
+      "distance_km": 5.01
+    },
+    {
+      "order_id": "ORD-022920",
+      "actual": 31.75,
+      "predicted": 25.86,
+      "traffic_level": "Unknown",
+      "distance_km": 4.08
+    },
+    {
+      "order_id": "ORD-022952",
+      "actual": 15.96,
+      "predicted": 19.07,
+      "traffic_level": "Low",
+      "distance_km": 1.51
+    },
+    {
+      "order_id": "ORD-022983",
+      "actual": 26.98,
+      "predicted": 29.24,
+      "traffic_level": "Low",
+      "distance_km": 4.14
+    },
+    {
+      "order_id": "ORD-023015",
+      "actual": 30.17,
+      "predicted": 32.13,
+      "traffic_level": "Low",
+      "distance_km": 6.7
+    },
+    {
+      "order_id": "ORD-023046",
+      "actual": 33.43,
+      "predicted": 30.9,
+      "traffic_level": "Medium",
+      "distance_km": 3.21
+    },
+    {
+      "order_id": "ORD-023078",
+      "actual": 15.79,
+      "predicted": 11.82,
+      "traffic_level": "Medium",
+      "distance_km": 0.5
+    },
+    {
+      "order_id": "ORD-023109",
+      "actual": 17.99,
+      "predicted": 19.01,
+      "traffic_level": "Severe",
+      "distance_km": 1.25
+    },
+    {
+      "order_id": "ORD-023141",
+      "actual": 26.71,
+      "predicted": 25.44,
+      "traffic_level": "Low",
+      "distance_km": 2.31
+    },
+    {
+      "order_id": "ORD-023172",
+      "actual": 46.34,
+      "predicted": 49.96,
+      "traffic_level": "High",
+      "distance_km": 5.93
+    },
+    {
+      "order_id": "ORD-023204",
+      "actual": 57.31,
+      "predicted": 56.58,
+      "traffic_level": "Medium",
+      "distance_km": 10.37
+    },
+    {
+      "order_id": "ORD-023235",
+      "actual": 31.97,
+      "predicted": 29.16,
+      "traffic_level": "High",
+      "distance_km": 3.24
+    },
+    {
+      "order_id": "ORD-023267",
+      "actual": 23.09,
+      "predicted": 25.28,
+      "traffic_level": "Severe",
+      "distance_km": 2.16
+    },
+    {
+      "order_id": "ORD-023298",
+      "actual": 38.82,
+      "predicted": 41.23,
+      "traffic_level": "Low",
+      "distance_km": 3.15
+    },
+    {
+      "order_id": "ORD-023330",
+      "actual": 30.94,
+      "predicted": 34.46,
+      "traffic_level": "Low",
+      "distance_km": 6.09
+    },
+    {
+      "order_id": "ORD-023361",
+      "actual": 43.6,
+      "predicted": 42.55,
+      "traffic_level": "Medium",
+      "distance_km": 8.67
+    },
+    {
+      "order_id": "ORD-023393",
+      "actual": 33.39,
+      "predicted": 35.37,
+      "traffic_level": "Medium",
+      "distance_km": 2.96
+    },
+    {
+      "order_id": "ORD-023424",
+      "actual": 40.43,
+      "predicted": 43.12,
+      "traffic_level": "High",
+      "distance_km": 3.07
+    },
+    {
+      "order_id": "ORD-023456",
+      "actual": 20.16,
+      "predicted": 19.75,
+      "traffic_level": "Low",
+      "distance_km": 4.66
+    },
+    {
+      "order_id": "ORD-023487",
+      "actual": 13.9,
+      "predicted": 16.64,
+      "traffic_level": "Low",
+      "distance_km": 3.96
+    },
+    {
+      "order_id": "ORD-023519",
+      "actual": 37.59,
+      "predicted": 37.5,
+      "traffic_level": "Medium",
+      "distance_km": 8.86
+    },
+    {
+      "order_id": "ORD-023550",
+      "actual": 40.52,
+      "predicted": 40.09,
+      "traffic_level": "High",
+      "distance_km": 8.17
+    },
+    {
+      "order_id": "ORD-023582",
+      "actual": 48.26,
+      "predicted": 51.46,
+      "traffic_level": "Low",
+      "distance_km": 9.48
+    },
+    {
+      "order_id": "ORD-023613",
+      "actual": 55.92,
+      "predicted": 56.05,
+      "traffic_level": "Medium",
+      "distance_km": 7.0
+    },
+    {
+      "order_id": "ORD-023645",
+      "actual": 46.28,
+      "predicted": 47.39,
+      "traffic_level": "High",
+      "distance_km": 5.76
+    },
+    {
+      "order_id": "ORD-023676",
+      "actual": 59.7,
+      "predicted": 60.51,
+      "traffic_level": "Medium",
+      "distance_km": 7.6
+    },
+    {
+      "order_id": "ORD-023708",
+      "actual": 53.0,
+      "predicted": 53.19,
+      "traffic_level": "High",
+      "distance_km": 6.39
+    },
+    {
+      "order_id": "ORD-023739",
+      "actual": 34.3,
+      "predicted": 36.46,
+      "traffic_level": "Medium",
+      "distance_km": 5.78
+    },
+    {
+      "order_id": "ORD-023771",
+      "actual": 43.77,
+      "predicted": 44.82,
+      "traffic_level": "High",
+      "distance_km": 4.08
+    },
+    {
+      "order_id": "ORD-023802",
+      "actual": 26.41,
+      "predicted": 27.42,
+      "traffic_level": "High",
+      "distance_km": 4.65
+    },
+    {
+      "order_id": "ORD-023834",
+      "actual": 31.5,
+      "predicted": 33.52,
+      "traffic_level": "Low",
+      "distance_km": 4.18
+    },
+    {
+      "order_id": "ORD-023865",
+      "actual": 30.54,
+      "predicted": 30.19,
+      "traffic_level": "Low",
+      "distance_km": 8.46
+    },
+    {
+      "order_id": "ORD-023897",
+      "actual": 66.27,
+      "predicted": 67.68,
+      "traffic_level": "Low",
+      "distance_km": 13.57
+    },
+    {
+      "order_id": "ORD-023928",
+      "actual": 34.46,
+      "predicted": 35.89,
+      "traffic_level": "Medium",
+      "distance_km": 5.99
+    },
+    {
+      "order_id": "ORD-023960",
+      "actual": 23.69,
+      "predicted": 23.55,
+      "traffic_level": "Medium",
+      "distance_km": 1.85
+    },
+    {
+      "order_id": "ORD-023991",
+      "actual": 35.13,
+      "predicted": 36.4,
+      "traffic_level": "Low",
+      "distance_km": 4.72
+    },
+    {
+      "order_id": "ORD-024023",
+      "actual": 26.99,
+      "predicted": 23.86,
+      "traffic_level": "High",
+      "distance_km": 4.45
+    },
+    {
+      "order_id": "ORD-024054",
+      "actual": 26.78,
+      "predicted": 25.71,
+      "traffic_level": "High",
+      "distance_km": 4.05
+    },
+    {
+      "order_id": "ORD-024086",
+      "actual": 23.28,
+      "predicted": 25.21,
+      "traffic_level": "Unknown",
+      "distance_km": 1.71
+    },
+    {
+      "order_id": "ORD-024117",
+      "actual": 35.23,
+      "predicted": 34.1,
+      "traffic_level": "Medium",
+      "distance_km": 7.43
+    },
+    {
+      "order_id": "ORD-024149",
+      "actual": 56.78,
+      "predicted": 58.89,
+      "traffic_level": "High",
+      "distance_km": 11.94
+    },
+    {
+      "order_id": "ORD-024180",
+      "actual": 32.58,
+      "predicted": 34.1,
+      "traffic_level": "High",
+      "distance_km": 0.64
+    },
+    {
+      "order_id": "ORD-024212",
+      "actual": 43.58,
+      "predicted": 42.77,
+      "traffic_level": "Severe",
+      "distance_km": 2.38
+    },
+    {
+      "order_id": "ORD-024243",
+      "actual": 48.92,
+      "predicted": 45.37,
+      "traffic_level": "Low",
+      "distance_km": 4.32
+    },
+    {
+      "order_id": "ORD-024275",
+      "actual": 34.45,
+      "predicted": 37.5,
+      "traffic_level": "Low",
+      "distance_km": 6.58
+    },
+    {
+      "order_id": "ORD-024306",
+      "actual": 18.63,
+      "predicted": 23.07,
+      "traffic_level": "Low",
+      "distance_km": 1.2
+    },
+    {
+      "order_id": "ORD-024338",
+      "actual": 38.12,
+      "predicted": 40.7,
+      "traffic_level": "Low",
+      "distance_km": 9.67
+    },
+    {
+      "order_id": "ORD-024369",
+      "actual": 50.58,
+      "predicted": 50.06,
+      "traffic_level": "Low",
+      "distance_km": 8.77
+    },
+    {
+      "order_id": "ORD-024401",
+      "actual": 33.44,
+      "predicted": 39.8,
+      "traffic_level": "Low",
+      "distance_km": 13.41
+    },
+    {
+      "order_id": "ORD-024432",
+      "actual": 25.58,
+      "predicted": 24.11,
+      "traffic_level": "Medium",
+      "distance_km": 1.28
+    },
+    {
+      "order_id": "ORD-024464",
+      "actual": 18.04,
+      "predicted": 19.28,
+      "traffic_level": "High",
+      "distance_km": 1.21
+    },
+    {
+      "order_id": "ORD-024495",
+      "actual": 30.63,
+      "predicted": 28.91,
+      "traffic_level": "Low",
+      "distance_km": 5.58
+    },
+    {
+      "order_id": "ORD-024527",
+      "actual": 28.96,
+      "predicted": 27.91,
+      "traffic_level": "Low",
+      "distance_km": 1.98
+    },
+    {
+      "order_id": "ORD-024558",
+      "actual": 18.04,
+      "predicted": 19.81,
+      "traffic_level": "Medium",
+      "distance_km": 1.41
+    },
+    {
+      "order_id": "ORD-024590",
+      "actual": 49.55,
+      "predicted": 48.87,
+      "traffic_level": "High",
+      "distance_km": 3.76
+    },
+    {
+      "order_id": "ORD-024621",
+      "actual": 47.34,
+      "predicted": 48.25,
+      "traffic_level": "High",
+      "distance_km": 2.66
+    },
+    {
+      "order_id": "ORD-024653",
+      "actual": 28.57,
+      "predicted": 30.22,
+      "traffic_level": "Low",
+      "distance_km": 3.93
+    },
+    {
+      "order_id": "ORD-024684",
+      "actual": 55.61,
+      "predicted": 55.22,
+      "traffic_level": "High",
+      "distance_km": 5.72
+    },
+    {
+      "order_id": "ORD-024716",
+      "actual": 21.87,
+      "predicted": 20.58,
+      "traffic_level": "Low",
+      "distance_km": 4.17
+    },
+    {
+      "order_id": "ORD-024747",
+      "actual": 51.2,
+      "predicted": 50.32,
+      "traffic_level": "High",
+      "distance_km": 7.77
+    },
+    {
+      "order_id": "ORD-024779",
+      "actual": 28.0,
+      "predicted": 27.21,
+      "traffic_level": "Medium",
+      "distance_km": 4.81
+    },
+    {
+      "order_id": "ORD-024810",
+      "actual": 19.95,
+      "predicted": 21.84,
+      "traffic_level": "Low",
+      "distance_km": 3.93
+    },
+    {
+      "order_id": "ORD-024842",
+      "actual": 30.78,
+      "predicted": 29.05,
+      "traffic_level": "Medium",
+      "distance_km": 3.48
+    },
+    {
+      "order_id": "ORD-024873",
+      "actual": 15.57,
+      "predicted": 15.76,
+      "traffic_level": "Low",
+      "distance_km": 1.1
+    },
+    {
+      "order_id": "ORD-024905",
+      "actual": 39.66,
+      "predicted": 34.71,
+      "traffic_level": "High",
+      "distance_km": 2.43
+    },
+    {
+      "order_id": "ORD-024936",
+      "actual": 34.36,
+      "predicted": 33.84,
+      "traffic_level": "High",
+      "distance_km": 3.74
+    },
+    {
+      "order_id": "ORD-024968",
+      "actual": 28.64,
+      "predicted": 26.73,
+      "traffic_level": "Low",
+      "distance_km": 7.22
+    },
+    {
+      "order_id": "ORD-025000",
+      "actual": 25.05,
+      "predicted": 27.94,
+      "traffic_level": "High",
+      "distance_km": 4.96
+    }
+  ]
+}
