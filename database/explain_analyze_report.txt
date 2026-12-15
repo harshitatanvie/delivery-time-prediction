@@ -1,0 +1,99 @@
+PostgreSQL EXPLAIN (ANALYZE, BUFFERS) Benchmark (deliveries rows = 25000)
+
+=== Q1: Recent High-Traffic Rain Deliveries ===
+Before Execution Time: 3.385 ms
+After  Execution Time: 0.161 ms (Speedup: 21.02x)
+--- BEFORE PLAN ---
+Limit  (cost=886.06..886.19 rows=50 width=44) (actual time=3.363..3.368 rows=50 loops=1)
+  Buffers: shared hit=481
+  ->  Sort  (cost=886.06..888.33 rows=905 width=44) (actual time=3.362..3.364 rows=50 loops=1)
+        Sort Key: order_time DESC
+        Sort Method: top-N heapsort  Memory: 32kB
+        Buffers: shared hit=481
+        ->  Seq Scan on deliveries  (cost=0.00..856.00 rows=905 width=44) (actual time=0.012..3.120 rows=922 loops=1)
+              Filter: (((traffic_level)::text = 'High'::text) AND ((weather_condition)::text = 'Rain'::text))
+              Rows Removed by Filter: 24078
+              Buffers: shared hit=481
+Planning Time: 0.116 ms
+Execution Time: 3.385 ms
+--- AFTER PLAN ---
+Limit  (cost=0.29..70.34 rows=50 width=44) (actual time=0.012..0.149 rows=50 loops=1)
+  Buffers: shared hit=23
+  ->  Index Scan using idx_deliveries_order_time on deliveries  (cost=0.29..1268.29 rows=905 width=44) (actual time=0.011..0.146 rows=50 loops=1)
+        Filter: (((traffic_level)::text = 'High'::text) AND ((weather_condition)::text = 'Rain'::text))
+        Rows Removed by Filter: 917
+        Buffers: shared hit=23
+Planning Time: 0.085 ms
+Execution Time: 0.161 ms
+
+=== Q2: Restaurant Recent Order Timeline ===
+Before Execution Time: 2.863 ms
+After  Execution Time: 0.035 ms (Speedup: 81.8x)
+--- BEFORE PLAN ---
+Limit  (cost=805.46..805.53 rows=25 width=44) (actual time=2.828..2.835 rows=25 loops=1)
+  Buffers: shared hit=481
+  ->  Sort  (cost=805.46..806.52 rows=424 width=44) (actual time=2.826..2.829 rows=25 loops=1)
+        Sort Key: order_time DESC
+        Sort Method: top-N heapsort  Memory: 28kB
+        Buffers: shared hit=481
+        ->  Seq Scan on deliveries  (cost=0.00..793.50 rows=424 width=44) (actual time=0.022..2.702 rows=424 loops=1)
+              Filter: ((restaurant_id)::text = 'REST-015'::text)
+              Rows Removed by Filter: 24576
+              Buffers: shared hit=481
+Planning Time: 0.145 ms
+Execution Time: 2.863 ms
+--- AFTER PLAN ---
+Limit  (cost=0.29..71.00 rows=25 width=44) (actual time=0.013..0.026 rows=25 loops=1)
+  Buffers: shared hit=20
+  ->  Index Scan using idx_deliveries_restaurant_time on deliveries  (cost=0.29..1199.53 rows=424 width=44) (actual time=0.012..0.024 rows=25 loops=1)
+        Index Cond: ((restaurant_id)::text = 'REST-015'::text)
+        Buffers: shared hit=20
+Planning Time: 0.073 ms
+Execution Time: 0.035 ms
+
+=== Q3: Latest 50 Deliveries Chronological Feed ===
+Before Execution Time: 11.672 ms
+After  Execution Time: 0.032 ms (Speedup: 364.75x)
+--- BEFORE PLAN ---
+Limit  (cost=1561.48..1561.61 rows=50 width=36) (actual time=11.633..11.643 rows=50 loops=1)
+  Buffers: shared hit=481
+  ->  Sort  (cost=1561.48..1623.98 rows=25000 width=36) (actual time=11.631..11.635 rows=50 loops=1)
+        Sort Key: order_time DESC
+        Sort Method: top-N heapsort  Memory: 32kB
+        Buffers: shared hit=481
+        ->  Seq Scan on deliveries  (cost=0.00..731.00 rows=25000 width=36) (actual time=0.009..4.692 rows=25000 loops=1)
+              Buffers: shared hit=481
+Planning Time: 0.067 ms
+Execution Time: 11.672 ms
+--- AFTER PLAN ---
+Limit  (cost=0.29..2.57 rows=50 width=36) (actual time=0.010..0.023 rows=50 loops=1)
+  Buffers: shared hit=3
+  ->  Index Scan using idx_deliveries_order_time on deliveries  (cost=0.29..1143.29 rows=25000 width=36) (actual time=0.010..0.018 rows=50 loops=1)
+        Buffers: shared hit=3
+Planning Time: 0.061 ms
+Execution Time: 0.032 ms
+
+=== Q4: Held-Out Test Split Average Duration ===
+Before Execution Time: 5.953 ms
+After  Execution Time: 0.872 ms (Speedup: 6.83x)
+--- BEFORE PLAN ---
+Aggregate  (cost=812.25..812.26 rows=1 width=16) (actual time=5.924..5.925 rows=1 loops=1)
+  Buffers: shared hit=481
+  ->  Seq Scan on deliveries  (cost=0.00..793.50 rows=3750 width=8) (actual time=4.247..5.432 rows=3750 loops=1)
+        Filter: ((split_tag)::text = 'test'::text)
+        Rows Removed by Filter: 21250
+        Buffers: shared hit=481
+Planning Time: 0.093 ms
+Execution Time: 5.953 ms
+--- AFTER PLAN ---
+Aggregate  (cost=591.98..591.99 rows=1 width=16) (actual time=0.853..0.853 rows=1 loops=1)
+  Buffers: shared hit=78
+  ->  Bitmap Heap Scan on deliveries  (cost=45.35..573.23 rows=3750 width=8) (actual time=0.068..0.338 rows=3750 loops=1)
+        Recheck Cond: ((split_tag)::text = 'test'::text)
+        Heap Blocks: exact=73
+        Buffers: shared hit=78
+        ->  Bitmap Index Scan on idx_deliveries_split_tag  (cost=0.00..44.41 rows=3750 width=0) (actual time=0.055..0.055 rows=3750 loops=1)
+              Index Cond: ((split_tag)::text = 'test'::text)
+              Buffers: shared hit=5
+Planning Time: 0.073 ms
+Execution Time: 0.872 ms
