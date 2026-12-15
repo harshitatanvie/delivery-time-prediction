@@ -1,6 +1,6 @@
 # AI-Based Food Delivery Time Prediction System (Track B)
 
-> **Live Deployed URL (Render)**: _Add your Render URL here after Blueprint deploy (e.g., `https://delivery-time-prediction.onrender.com`)_
+> **Live Deployed URL (Render)**: https://delivery-time-prediction-t38y.onrender.com (API Docs: https://delivery-time-prediction-t38y.onrender.com/docs)
 
 An end-to-end, production-structured classical Machine Learning application that predicts food delivery duration in minutes using **Scikit-learn**, **FastAPI**, **PostgreSQL 17**, and **React + Tailwind CSS + Recharts**.
 
@@ -64,8 +64,9 @@ cd frontend && npm install && npm run dev
 - [Setup Guide](docs/SETUP_GUIDE.md)
 
 ## Team Contributions
-| Member (GitHub) | Ownership & Modules Built |
-|---|---|
-| `harshitatanvie` | Data generator (`data/generate_data.py`), ML pipeline (`backend/ml/`), PostgreSQL schema & 505k `EXPLAIN ANALYZE` benchmarks (`database/`), FastAPI backend (`backend/app/`), React dashboard (`frontend/`), Docker/Render CI & docs |
-| `<teammate-2-github>` | _Fill in teammate's commits/ownership (e.g., feature engineering review, error analysis, test expansion)_ |
-| `<teammate-3-github>` | _Fill in teammate's commits/ownership (e.g., SQL window queries, frontend charts, docs verification)_ |
+
+| Team Member | GitHub Username | Contribution |
+|---|---|---|
+| DURGAPU HARSHITA TANVIE | harshitatanvie | ML model development and dataset generation |
+| Member 2 | teammate-2-github | FastAPI backend and PostgreSQL integration |
+| Member 3 | teammate-3-github | React dashboard and frontend integration |
